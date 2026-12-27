@@ -1,0 +1,38 @@
+name: Refresh contribution pulse
+
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/generate-contribution-pulse.mjs'
+      - '.github/workflows/contribution-pulse.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-pulse
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read public contribution calendar and render
+        run: node scripts/generate-contribution-pulse.mjs
+      - name: Publish updated light and dark images
+        run: |
+          git add -- assets/contribution-pulse-light.svg assets/contribution-pulse-dark.svg
+          if git diff --cached --quiet; then
+            echo "Contribution images are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public contribution pulse"
+          git push
