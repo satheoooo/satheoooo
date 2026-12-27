@@ -27,7 +27,7 @@ function parseCalendar(html){
 }
 
 function renderPulse(days,theme){
- const dark=theme==="dark";const pal=dark?{bg:"#111820",border:"#2B3642",fg:"#E6EDF3",muted:"#94A3B8",empty:"#222D38",c:["#222D38","#155F59","#168F7C","#39C8AF","#8AF5D5"],pulse:"#D0FFF1",pill:"#1C2C30"}:{bg:"#FAFBFC",border:"#D8E1E8",fg:"#162432",muted:"#617386",empty:"#E9EFF4",c:["#E9EFF4","#B0DDCD","#68C3B1","#269887","#126E65"],pulse:"#F2FFF9",pill:"#E7F4F0"};
+ const dark=theme==="dark";const pal=dark?{bg:"#111820",border:"#2B3642",fg:"#E6EDF3",muted:"#94A3B8",empty:"#222D38",c:["#222D38","#1D3B68","#2861BB","#5199FF","#A5CCFF"],pulse:"#E4F1FF",pill:"#1A2A42"}:{bg:"#FAFBFC",border:"#D8E1E8",fg:"#162432",muted:"#617386",empty:"#E9EFF4",c:["#E9EFF4","#BCDBFF","#83B9F9","#3478DB","#1856AE"],pulse:"#F3F8FF",pill:"#E9F2FD"};
  const DAY=86400000, date=d=>new Date(d+"T00:00:00Z");
  const first=date(days[0].date),origin=first.getTime()-first.getUTCDay()*DAY,last=date(days.at(-1).date);
  const weeks=Math.floor((last.getTime()-origin)/(7*DAY))+1;
