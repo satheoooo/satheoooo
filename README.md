@@ -30,6 +30,14 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 
 I'm especially interested in creating consistent, accessible interfaces and translating design decisions into maintainable frontend components.
 
+## Contribution pulse
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg">
+  <img alt="Animated contribution heatmap showing public GitHub activity" src="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg" width="760">
+</picture>
+
 **Open to junior UI Engineer and Frontend Developer roles, including internships.** Based in Indonesia; open to remote collaboration.
 
 [Explore my portfolio →](https://portofolio.satriolehandika.workers.dev/)
