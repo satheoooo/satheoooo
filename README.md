@@ -21,19 +21,12 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 
 ## Tech stack
 
-<p>
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/figma-auto.svg" alt="Figma" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/react-auto.svg" alt="React" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/typescript.svg" alt="TypeScript" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/javascript.svg" alt="JavaScript" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/html.svg" alt="HTML" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/css.svg" alt="CSS" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/tailwindcss-auto.svg" alt="Tailwind CSS" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/vite-auto.svg" alt="Vite" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/gsap-auto.svg" alt="GSAP" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/git-auto.svg" alt="Git" width="44" height="44">
-  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/github-auto.svg" alt="GitHub" width="44" height="44">
-</p>
+| Category | Technologies |
+| :-- | :-- |
+| **UI / UX Design** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/figma-auto.svg" alt="Figma" width="44" height="44"> |
+| **Frontend Development** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/react-auto.svg" alt="React" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/typescript.svg" alt="TypeScript" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/javascript.svg" alt="JavaScript" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/html.svg" alt="HTML" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/css.svg" alt="CSS" width="44" height="44"> |
+| **Styling & Animation** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/tailwindcss-auto.svg" alt="Tailwind CSS" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/gsap-auto.svg" alt="GSAP" width="44" height="44"> |
+| **Build & Version Control** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/vite-auto.svg" alt="Vite" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/git-auto.svg" alt="Git" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/github-auto.svg" alt="GitHub" width="44" height="44"> |
 
 ## Contribution pulse
 
