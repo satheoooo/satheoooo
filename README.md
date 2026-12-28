@@ -28,12 +28,12 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 | **Styling & Animation** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/tailwindcss-auto.svg" alt="Tailwind CSS" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/gsap-auto.svg" alt="GSAP" width="44" height="44"> |
 | **Build & Version Control** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/vite-auto.svg" alt="Vite" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/git-auto.svg" alt="Git" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/github-auto.svg" alt="GitHub" width="44" height="44"> |
 
-## Contribution pulse
+## Contribution blueprint
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg">
-  <img alt="Animated contribution heatmap showing public GitHub activity" src="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg" width="760">
+  <img alt="Blueprint-style animated contribution calendar showing public GitHub activity" src="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg" width="760">
 </picture>
 
 **Open to junior UI Engineer and Frontend Developer roles, including internships.** Based in Indonesia; open to remote collaboration.
