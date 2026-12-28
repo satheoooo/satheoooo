@@ -16,8 +16,7 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 
 ## Design & product experience
 
-- **PT TOG Indonesia · UI/UX Designer Intern:** Designed 100+ UI pages in Figma, created 20+ wireframes and high-fidelity mockups, and contributed 15+ reusable design-system components. Collaborated with developers and product managers on user flows and interface decisions.
-- **[LensaHire](https://portofolio.satriolehandika.workers.dev/#case-study/lensahire) · UI/UX Design:** Designed role-based recruitment workflows and a reusable design system for a multi-audience hiring platform.
+- **PT TOG Indonesia · UI/UX Designer Intern ([LensaHire](https://portofolio.satriolehandika.workers.dev/#case-study/lensahire)):** Designed 100+ UI pages in Figma for a multi-audience recruitment platform, including role-based workflows, 20+ wireframes and high-fidelity mockups, and 15+ reusable design-system components. Collaborated with developers and product managers on user flows and interface decisions.
 - **[Satu Cakrawala](https://portofolio.satriolehandika.workers.dev/#case-study/satu-cakrawala) · Project Manager:** Led a cross-functional campus product team of 10+ members, coordinating requirements, design, engineering, and QA.
 
 ## Tech stack
