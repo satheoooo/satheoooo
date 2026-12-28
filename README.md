@@ -22,7 +22,19 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 
 ## Tech stack
 
-![Figma, React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Vite, GSAP, Git, GitHub](https://go-skill-icons.vercel.app/api/icons?i=figma,react,typescript,javascript,html,css,tailwindcss,vite,gsap,git,github&perline=11)
+<p>
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/figma-auto.svg" alt="Figma" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/react-auto.svg" alt="React" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/typescript.svg" alt="TypeScript" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/javascript.svg" alt="JavaScript" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/html.svg" alt="HTML" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/css.svg" alt="CSS" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/tailwindcss-auto.svg" alt="Tailwind CSS" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/vite-auto.svg" alt="Vite" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/gsap-auto.svg" alt="GSAP" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/git-auto.svg" alt="Git" width="44" height="44">
+  <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/github-auto.svg" alt="GitHub" width="44" height="44">
+</p>
 
 ## Contribution pulse
 
