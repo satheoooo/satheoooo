@@ -6,20 +6,11 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 
 [Portfolio](https://portofolio.satriolehandika.workers.dev/) · [LinkedIn](https://www.linkedin.com/in/satrio-lehandika-putra-727a70313/)
 
-## Featured personal project
-
-### [Calio](https://github.com/satheoooo/calio) · Personal project
-
-**Your little desktop companion.** A native GNOME Shell 50 extension for Linux with an expressive mascot, music controls, system monitoring, focus timer, calendar, clipboard history and notifications. Built with JavaScript (GJS), GTK 4, Libadwaita, Clutter, Cairo and D-Bus. Calio is open source and currently in prerelease.
-
-<a href="https://github.com/satheoooo/calio"><img src="https://raw.githubusercontent.com/satheoooo/calio/main/docs/screens/home.png" alt="Calio desktop companion showing the mascot and system overview" width="680"></a>
-
-[View source](https://github.com/satheoooo/calio) · [Linux prereleases](https://github.com/satheoooo/calio/releases)
-
 ## Selected engineering work
 
 | Project | What I built | Stack |
 | :-- | :-- | :-- |
+| **[Calio](https://github.com/satheoooo/calio)** · Personal project | Open-source desktop companion for Linux (GNOME Shell 50), with an expressive mascot, music controls, system monitoring, focus timer, calendar, clipboard history and notifications. [Linux prereleases](https://github.com/satheoooo/calio/releases) | JavaScript (GJS), GTK 4, Libadwaita, Clutter, Cairo, D-Bus |
 | **[KunciKarya](https://github.com/satheoooo/kunci-karya)** | Responsive client-portal prototype for creative freelancers, covering previews, revisions, approval and simulated payment-to-file handoff. [Case study](https://portofolio.satriolehandika.workers.dev/#case-study/kunci-karya) | React, TypeScript |
 | **[Portfolio](https://github.com/satheoooo/portfolio)** | Design-led portfolio with responsive layouts, case studies, theme switching and motion. [Live site](https://portofolio.satriolehandika.workers.dev/) | React, TypeScript, Tailwind CSS, GSAP |
 | **[KayuPrimaReact](https://github.com/satheoooo/KayuPrimaReact)** | Academic web catalog with product search, filters, buyer journeys and a premium calculator. | React, TypeScript, Vite |
