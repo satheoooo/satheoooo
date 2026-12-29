@@ -28,14 +28,15 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 | **Styling & Animation** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/tailwindcss-auto.svg" alt="Tailwind CSS" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/gsap-auto.svg" alt="GSAP" width="44" height="44"> |
 | **Build & Version Control** | <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/vite-auto.svg" alt="Vite" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/git-auto.svg" alt="Git" width="44" height="44"> <img src="https://raw.githubusercontent.com/LelouchFR/skill-icons/main/assets/github-auto.svg" alt="GitHub" width="44" height="44"> |
 
-## Contribution pixel matrix
+## Contribution activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg">
-  <img alt="Animated pixel matrix contribution calendar showing public GitHub activity" src="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg" width="760">
+  <img alt="Activity Bento dashboard showing public GitHub contributions, active days, weekly and monthly trends" src="https://raw.githubusercontent.com/satheoooo/satheoooo/main/assets/contribution-pulse-light.svg" width="760">
 </picture>
 
 **Open to junior UI Engineer and Frontend Developer roles, including internships.** Based in Indonesia; open to remote collaboration.
 
 [Explore my portfolio →](https://portofolio.satriolehandika.workers.dev/)
+

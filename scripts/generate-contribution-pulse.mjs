@@ -18,7 +18,8 @@ function parseCalendar(html){
   days.push({date:a["data-date"],count});
  }
  days.sort((a,b)=>a.date.localeCompare(b.date));
- if(days.length<365||days.length>366||new Set(days.map(d=>d.date)).size!==days.length)throw Error(`Expected a complete calendar; received ${days.length} days`);
+ // The first displayed week can include up to six leading calendar days.
+ if(days.length<365||days.length>372||new Set(days.map(d=>d.date)).size!==days.length)throw Error(`Expected a complete calendar; received ${days.length} days`);
  const dates=days.map(d=>Date.parse(d.date+"T00:00:00Z"));
  if(!dates.every((d,i)=>i===0||d-dates[i-1]===86400000))throw Error("Noncontiguous public calendar");
  const headline=clean(html).match(/\b([\d,]+)\s+contributions?\s+in the last year\b/i);
@@ -26,50 +27,116 @@ function parseCalendar(html){
  return days;
 }
 
-function renderPulse(days,theme){
- const dark=theme==="dark";
- const pal=dark?{bg:"#080F1C",border:"#23446C",fg:"#E9F5FF",muted:"#8CA8C6",c:["#142238","#1D4377","#2679D8","#43B6FF","#B6E8FF"],panel:"#0B1B2F",accent:"#5AC8FF",edge:"#285580"}:{bg:"#F4F8FF",border:"#A5C7E8",fg:"#173858",muted:"#476A90",c:["#E0EAF5","#AFD5FC","#69AEF5","#2679D8","#15569D"],panel:"#E6F0FD",accent:"#176EBE",edge:"#A5C7E8"};
- const DAY=86400000,date=d=>new Date(d+"T00:00:00Z");
- const first=date(days[0].date),origin=first.getTime()-first.getUTCDay()*DAY,last=date(days.at(-1).date);
- const weeks=Math.floor((last.getTime()-origin)/(7*DAY))+1;
- const cell=9.8,gap=12.2,x0=48,y0=90,gridWidth=(weeks-1)*gap+cell;
- const colors=Array.from({length:5},()=>[]);
- const labels=[];let lastMonth=-1;
- for(const d of days){
-  const dt=date(d.date),offset=Math.round((dt.getTime()-origin)/DAY),col=Math.floor(offset/7),row=dt.getUTCDay(),x=x0+col*gap,y=y0+row*gap;
-  const l=d.count===0?0:d.count<=2?1:d.count<=5?2:d.count<=10?3:4;
-  const phase=((col*0.17+row*0.23)%6).toFixed(2);
-  const animation=l?' class="pixel" style="animation-delay:-'+phase+'s"':'';
-  colors[l].push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+cell+'" height="'+cell+'"'+animation+'/>');
-  if(dt.getUTCMonth()!==lastMonth){const mon=dt.toLocaleString("en",{month:"short",timeZone:"UTC"});if((offset>=10||dt.getUTCDate()<=20)&&(!labels.length||x-labels.at(-1).x>29))labels.push({x,mon});lastMonth=dt.getUTCMonth();}
- }
- const total=days.reduce((n,d)=>n+d.count,0),activeDays=days.filter(d=>d.count>0).length;
- const format=d=>date(d).toLocaleString("en",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
- const range=format(days[0].date)+" – "+format(days.at(-1).date);
- return '<?xml version="1.0" encoding="UTF-8"?>\n'+
- '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 222" role="img" aria-labelledby="pulse-title pulse-desc">\n'+
- '<title id="pulse-title">Contribution Pixel Matrix · '+total+' public contributions</title>\n'+
- '<desc id="pulse-desc">'+activeDays+' active days, '+range+'. Animated blue pixels show the intensity of public contributions. Only active days pulse, at staggered intervals.</desc>\n'+
- '<style>\ntext{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}\n'+
- '.label{fill:'+pal.muted+';font-size:10px;letter-spacing:.2px}\n'+
- '.pixel{animation:pixel-pulse 6s steps(3,end) infinite}\n'+
- '@keyframes pixel-pulse{0%,22%,100%{opacity:.87}42%,58%{opacity:1}76%{opacity:.70}90%{opacity:.87}}\n'+
- '@media(prefers-reduced-motion:reduce){.pixel{animation:none;opacity:1}}\n</style>\n'+
- '<path d="M8 .5H752L759.5 8V214L752 221.5H8L.5 214V8Z" fill="'+pal.bg+'" stroke="'+pal.border+'"/>\n'+
- '<path d="M9 7H751M9 215H751" fill="none" stroke="'+pal.edge+'" stroke-opacity=".5"/>\n'+
- '<g transform="translate(26 23)">\n'+
- '<g fill="'+pal.accent+'"><rect x="0" y="1" width="4" height="4"/><rect x="6" y="1" width="4" height="4"/><rect x="12" y="1" width="4" height="4"/><rect x="0" y="7" width="4" height="4" opacity=".45"/><rect x="6" y="7" width="4" height="4"/><rect x="12" y="7" width="4" height="4" opacity=".45"/><rect x="0" y="13" width="4" height="4"/><rect x="6" y="13" width="4" height="4" opacity=".45"/><rect x="12" y="13" width="4" height="4"/></g>\n'+
- '<text x="25" y="14" font-size="14" font-weight="700" fill="'+pal.fg+'" letter-spacing="1.25">CONTRIBUTION MATRIX</text>\n'+
- '<text x="0" y="38" class="label">PUBLIC GITHUB ACTIVITY / '+range+'</text></g>\n'+
- '<g transform="translate(566 18)"><path d="M0 0H161L168 7V41H7L0 34Z" fill="'+pal.panel+'" stroke="'+pal.border+'"/><text x="12" y="17" font-size="13" font-weight="700" fill="'+pal.fg+'">'+total.toLocaleString("en-US")+' contributions</text><text x="12" y="31" class="label">'+activeDays+' active days</text></g>\n'+
- labels.map(a=>'<text x="'+a.x.toFixed(1)+'" y="80" class="label">'+a.mon+'</text>').join("\n")+'\n'+
- '<g class="label"><text x="26" y="110">M</text><text x="26" y="134">W</text><text x="26" y="159">F</text></g>\n'+
- '<rect x="42" y="85" width="'+(gridWidth+12).toFixed(1)+'" height="92" fill="'+pal.panel+'" stroke="'+pal.border+'" stroke-opacity=".7"/>\n'+
- colors.map((rects,i)=>'<g fill="'+pal.c[i]+'">'+rects.join("")+'</g>').join("\n")+'\n'+
- '<path d="M26 185H734" stroke="'+pal.border+'"/>\n'+
- '<text x="26" y="205" class="label">'+days.length+' DAYS  /  PUBLIC DATA ONLY</text>\n'+
- '<g transform="translate(582 194)"><text class="label" x="-30" y="10">Less</text>'+pal.c.map((c,i)=>'<rect x="'+(i*15)+'" y="0" width="11" height="11" fill="'+c+'"/>').join("")+'<text class="label" x="82" y="10">More</text></g>\n'+
- '</svg>\n';
+function renderPulse(days, theme) {
+  const dark = theme === "dark";
+  const p = dark
+    ? { bg: "#0B1120", card: "#121C2C", border: "#263347", fg: "#F1F5FF", muted: "#9BAFCB", accent: "#60A5FA", end: "#2563EB", faint: "#24364D", badge: "#142B4A" }
+    : { bg: "#F3F6FB", card: "#FFFFFF", border: "#D5DFEC", fg: "#152338", muted: "#4C607A", accent: "#2563EB", end: "#76A9FF", faint: "#E1E9F4", badge: "#E4EEFF" };
+  const dt = s => new Date(s + "T00:00:00Z");
+  const format = (s, options) => dt(s).toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
+  const short = s => format(s, { month: "short", day: "numeric" });
+  const full = s => format(s, { month: "short", day: "numeric", year: "numeric" });
+  const sum = ds => ds.reduce((a, d) => a + d.count, 0);
+  const total = sum(days), active = days.filter(d => d.count > 0).length;
+  const recent = days.slice(-90), recentTotal = sum(recent);
+  const first = days[0].date, last = days.at(-1).date;
+  // Keep all 90 days: the first bin may be shorter than seven days.
+  const weekly = [];
+  let end = recent.length;
+  while (end > 0) {
+    const start = Math.max(0, end - 7);
+    const group = recent.slice(start, end);
+    weekly.unshift({ count: sum(group), label: short(group[0].date) + " – " + short(group.at(-1).date) });
+    end = start;
+  }
+  // Twelve calendar months, including the current (possibly incomplete) month.
+  const monthly = [];
+  const lastDate = dt(last);
+  for (let i = 11; i >= 0; i--) {
+    const m = new Date(Date.UTC(lastDate.getUTCFullYear(), lastDate.getUTCMonth() - i, 1));
+    const key = m.toISOString().slice(0, 7);
+    monthly.push({ count: sum(days.filter(d => d.date.startsWith(key))),
+      label: m.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" }),
+      month: m.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }) });
+  }
+  const num = n => n.toLocaleString("en-US");
+  const card = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${p.card}" stroke="${p.border}"/>`;
+  const text = (x, y, value, cls = "label", extra = "") => `<text x="${x}" y="${y}" class="${cls}" ${extra}>${value}</text>`;
+  const metric = (x, label, value, sub) => card(x, 52, 236, 87)
+    + text(x + 16, 74, label) + text(x + 16, 104, num(value), "value") + text(x + 16, 125, sub, "small");
+  const chart = (bins, x, y, w, h, id, showYAxis, monthLabels = false) => {
+    const max = Math.max(...bins.map(b => b.count), 1);
+    const step = Math.max(1, Math.ceil(max / 2));
+    const scale = step * 2;
+    const bottom = y + h, spacing = w / bins.length;
+    const bw = Math.min(19, spacing * 0.64);
+    let output = "";
+    for (let i = 0; i <= 2; i++) {
+      const yy = bottom - (h * i / 2);
+      output += `<path d="M${x} ${yy} H${x + w}" stroke="${p.faint}" stroke-width="1"/>`;
+      if (showYAxis) output += text(x - 8, yy + 3, num(step * i), "tiny", 'text-anchor="end"');
+    }
+    bins.forEach((b, i) => {
+      const px = x + i * spacing + (spacing - bw) / 2;
+      const height = b.count / scale * h;
+      if (b.count > 0) {
+        output += `<rect x="${px.toFixed(2)}" y="${(bottom-height).toFixed(2)}" width="${bw.toFixed(2)}" height="${height.toFixed(2)}" rx="${Math.min(4,height/2)}" fill="url(#${id})" class="activity-bar" style="animation-delay:-${(i*.25).toFixed(2)}s"><title>${b.label}: ${num(b.count)} contributions</title></rect>`;
+      } else {
+        output += `<rect x="${px.toFixed(2)}" y="${bottom-1}" width="${bw.toFixed(2)}" height="1" fill="${p.faint}"><title>${b.label}: 0 contributions</title></rect>`;
+      }
+      if (monthLabels && [0,3,6,9,11].includes(i)) {
+        output += text((px + bw/2).toFixed(2), bottom + 17, b.month, "tiny", 'text-anchor="middle"');
+      }
+    });
+    return output;
+  };
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 339" role="img" aria-labelledby="bento-title bento-desc">
+<title id="bento-title">Activity Bento · ${num(total)} public contributions</title>
+<desc id="bento-desc">${num(total)} public contributions and ${num(active)} active days from ${full(first)} to ${full(last)}; ${num(recentTotal)} contributions over the most recent 90 days. Two bar charts show weekly totals over those 90 days and totals across the latest 12 calendar months. The current month can be partial.</desc>
+<style>
+ text { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill:${p.fg}; }
+ .heading { font-size:19px;font-weight:700;letter-spacing:-.45px }
+ .value { font-size:25px;font-weight:680;letter-spacing:-.6px }
+ .panel-title { font-size:14px;font-weight:650 }
+ .label { font-size:12px;fill:${p.muted};font-weight:550 }
+ .small { font-size:11px;fill:${p.muted} }
+ .tiny { font-size:10px;fill:${p.muted} }
+ .badge { font-size:10px;fill:${p.accent};font-weight:600 }
+ .activity-bar { animation: breath 5s ease-in-out infinite }
+ @keyframes breath { 0%,100% { opacity:1 } 50% { opacity:.76 } }
+ @media (prefers-reduced-motion: reduce) { .activity-bar { animation:none;opacity:1 } }
+</style>
+<defs>
+  <linearGradient id="weekly-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${p.accent}"/><stop offset="1" stop-color="${p.end}"/></linearGradient>
+  <linearGradient id="monthly-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${p.accent}"/><stop offset="1" stop-color="${p.end}"/></linearGradient>
+</defs>
+<rect width="759" height="338" x=".5" y=".5" rx="18" fill="${p.bg}" stroke="${p.border}"/>
+<g transform="translate(16 15)">
+  <rect width="24" height="24" rx="7" fill="${p.badge}"/>
+  <path d="M6 15l4-5 3 3 5-7" fill="none" stroke="${p.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+${text(49, 32, "Contribution activity", "heading")}
+<rect x="620" y="16" width="124" height="23" rx="11.5" fill="${p.badge}"/>
+<circle cx="633" cy="27.5" r="3" fill="${p.accent}"/>
+${text(643, 31, "PUBLIC DATA", "badge")}
+${metric(16, "Total contributions", total, "Public calendar range")}
+${metric(262, "Active days", active, "Public calendar range")}
+${metric(508, "Recent contributions", recentTotal, "Last 90 days")}
+${card(16, 149, 438, 158)}
+${text(32, 172, "Activity over 90 days", "panel-title")}
+${text(32, 187, "Weekly totals", "small")}
+${chart(weekly, 54, 201, 380, 73, "weekly-fill", true)}
+${text(54, 291, short(recent[0].date), "tiny")}
+${text(434, 291, short(last), "tiny", 'text-anchor="end"')}
+${card(464, 149, 280, 158)}
+${text(480, 172, "Monthly trend", "panel-title")}
+${text(480, 187, "12 months · includes current month", "small")}
+${chart(monthly, 510, 201, 216, 73, "monthly-fill", true, true)}
+${text(16, 325, full(first) + " – " + full(last), "small")}
+${text(744, 325, "GitHub public contribution calendar", "small", 'text-anchor="end"')}
+</svg>
+`;
 }
 
 const username = "satheoooo";
@@ -96,3 +163,4 @@ for (const [theme, svg] of Object.entries(assets)) {
   await writeFile("assets/contribution-pulse-" + theme + ".svg", svg, "utf8");
 }
 console.log("Verified and rendered " + days.length + " public contribution days.");
+
