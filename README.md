@@ -10,11 +10,11 @@ Building thoughtful digital interfaces, from Figma to React and TypeScript. I'm 
 
 ### [Calio](https://github.com/satheoooo/calio) · Personal project
 
-**Your little desktop companion.** A native GNOME Shell 50 extension for Linux with an expressive mascot, music controls, system monitoring, focus timer, calendar, clipboard history and notifications. Built with JavaScript (GJS), GTK 4, Libadwaita, Clutter, Cairo and D-Bus. Calio is currently an open-source v0.1.0 prerelease.
+**Your little desktop companion.** A native GNOME Shell 50 extension for Linux with an expressive mascot, music controls, system monitoring, focus timer, calendar, clipboard history and notifications. Built with JavaScript (GJS), GTK 4, Libadwaita, Clutter, Cairo and D-Bus. Calio is open source and currently in prerelease.
 
 <a href="https://github.com/satheoooo/calio"><img src="https://raw.githubusercontent.com/satheoooo/calio/main/docs/screens/home.png" alt="Calio desktop companion showing the mascot and system overview" width="680"></a>
 
-[View source](https://github.com/satheoooo/calio) · [Download prerelease](https://github.com/satheoooo/calio/releases/tag/v0.1.0)
+[View source](https://github.com/satheoooo/calio) · [Linux prereleases](https://github.com/satheoooo/calio/releases)
 
 ## Selected engineering work
 
