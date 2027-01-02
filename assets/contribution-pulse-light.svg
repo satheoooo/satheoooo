@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="city-title city-desc">
 <title id="city-title">3D Contribution City · 218 visible GitHub contributions</title>
-<desc id="city-desc">218 contributions visible on the public GitHub profile, across 31 active days, Dec 28, 2025 – Jan 1, 2027. Each plot represents one calendar day; height is proportional to its daily contribution count. The tallest day has 31 contributions. Blue roofs pulse gently.</desc>
+<desc id="city-desc">218 contributions visible on the public GitHub profile, across 31 active days, Dec 28, 2025 – Jan 2, 2027. Each plot represents one calendar day; height is proportional to its daily contribution count. The tallest day has 31 contributions. Blue roofs pulse gently.</desc>
 <style>
  text{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#152338}
  .heading{font-size:19px;font-weight:700;letter-spacing:-.35px}
@@ -393,9 +393,10 @@
 <g><title>Dec 12, 2026: 0 contributions</title><polygon points="637.77,208.75 647.69,209.32 647.69,210.92 637.77,210.35" fill="#C5D4E6" /><polygon points="642.20,202.68 652.12,203.26 647.69,209.32 637.77,208.75" fill="#DFE8F4" stroke="#D2DFEF" stroke-width=".35"/></g>
 <g><title>Dec 19, 2026: 1 contribution</title><polygon points="664.52,201.85 660.09,207.91 660.09,210.04 664.52,203.98" fill="#3E70A9" /><polygon points="650.17,207.34 660.09,207.91 660.09,210.04 650.17,209.47" fill="#4B8CDB" /><polygon points="654.60,201.27 664.52,201.85 660.09,207.91 650.17,207.34" fill="#77B5FA" class="city-roof" style="animation-delay:-0.36s" stroke="#D5E9FF" stroke-opacity=".33" stroke-width=".45"/></g>
 <g><title>Dec 26, 2026: 11 contributions</title><polygon points="676.92,181.28 672.49,187.34 672.49,210.76 676.92,204.70" fill="#205CA8" /><polygon points="662.57,186.77 672.49,187.34 672.49,210.76 662.57,210.19" fill="#2876D1" /><polygon points="667.00,180.70 676.92,181.28 672.49,187.34 662.57,186.77" fill="#5AA4F8" class="city-roof" style="animation-delay:-0.57s" stroke="#D5E9FF" stroke-opacity=".33" stroke-width=".45"/></g>
+<g><title>Jan 2, 2027: 0 contributions</title><polygon points="674.97,210.91 684.89,211.48 684.89,213.08 674.97,212.51" fill="#C5D4E6" /><polygon points="679.40,204.84 689.32,205.42 684.89,211.48 674.97,210.91" fill="#DFE8F4" stroke="#D2DFEF" stroke-width=".35"/></g>
 <text x="34.6" y="225" class="small">Jan</text><text x="96.6" y="225" class="small">Feb</text><text x="146.2" y="225" class="small">Mar</text><text x="195.8" y="225" class="small">Apr</text><text x="245.4" y="225" class="small">May</text><text x="307.4" y="225" class="small">Jun</text><text x="357.0" y="225" class="small">Jul</text><text x="406.6" y="225" class="small">Aug</text><text x="468.6" y="225" class="small">Sep</text><text x="518.2" y="225" class="small">Oct</text><text x="580.2" y="225" class="small">Nov</text><text x="629.8" y="225" class="small">Dec</text><text x="679.4" y="225" class="small">Jan</text>
 <path d="M20 235H740" stroke="#D1DEED"/>
-<text x="20" y="253" class="small">Dec 28, 2025 – Jan 1, 2027</text>
+<text x="20" y="253" class="small">Dec 28, 2025 – Jan 2, 2027</text>
 <g transform="translate(564 241)">
  <text x="0" y="12" class="tiny">Less</text>
  <rect x="25" y="2" width="12" height="12" rx="2" fill="#DFE8F4"/><rect x="41" y="2" width="12" height="12" rx="2" fill="#77B5FA"/><rect x="57" y="2" width="12" height="12" rx="2" fill="#5AA4F8"/><rect x="73" y="2" width="12" height="12" rx="2" fill="#398DF1"/><rect x="89" y="2" width="12" height="12" rx="2" fill="#2B79DB"/>
